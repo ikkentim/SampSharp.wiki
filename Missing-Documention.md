@@ -1,0 +1,37 @@
+* Some sort of benchmark comparison between SampSharp, sampgdk and native pawn.
+* The following classes in SampSharp.GameMode lack documentation:
+```
+Display.Menu
+Events.PlayerEditObjectEventArgs
+Events.PlayerEnterModShopEventArgs
+Events.PlayerEnterVehicleEventArgs
+Events.PlayerEventArgs
+Events.PlayerInteriorChangedEventArgs
+Events.PlayerKeyStateChangedEventArgs
+Events.PlayerObjectEventArgs
+Events.PlayerPickupEventArgs
+Events.PlayerRequestClassEventArgs
+Events.PlayerSelectObjectEventArgs
+Events.PlayerSelectedMenuRowEventArgs
+Events.PlayerStateEventArgs
+Events.PlayerTextEventArgs
+Events.PlayerVehicleEventArgs
+Events.RconEventArgs
+Events.RconLoginAttemptEventArgs
+Events.StreamPlayerEventArgs
+Events.UnoccupiedVehicleEventArgs
+Events.VehicleEventArgs
+Events.VehicleModEventArgs
+Events.VehiclePaintjobEventArgs
+Events.VehicleResprayedEventArgs
+Events.WeaponShotEventArgs
+LogWriter
+SAMP.Commands.DetectedCommand
+SAMP.PVarCollection
+SAMP.PlayerTextLabel
+World.GangZone
+World.GlobalObject
+World.PlayerObject
+World.TextLabel
+World.Vector
+```
