@@ -1,1 +1,1 @@
-Welcome to the SampSharp wiki!
+Welcome to the SA-MP# wiki!
