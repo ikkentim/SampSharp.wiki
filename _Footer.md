@@ -1,1 +1,1 @@
-Feel the need for more information? File an [issue](https://github.com/ikkentim/SampSharp/issues) or [contact me on the forums](http://forum.sa-mp.com/member.php?u=76946)
+Feel the need for more information? File an [issue](https://github.com/ikkentim/SampSharp/issues) or [contact me on the forums](http://forum.sa-mp.com/member.php?u=76946)!
