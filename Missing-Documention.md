@@ -33,5 +33,4 @@ World.GangZone
 World.GlobalObject
 World.PlayerObject
 World.TextLabel
-World.Vector
 ```
