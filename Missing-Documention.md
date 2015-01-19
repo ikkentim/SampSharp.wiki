@@ -1,5 +1,4 @@
-* Some sort of benchmark comparison between SampSharp, sampgdk and native pawn.
-* The following classes in SampSharp.GameMode lack documentation:
+The following classes in SampSharp.GameMode lack documentation:
 ```
 Display.Menu
 Events.PlayerEditObjectEventArgs
