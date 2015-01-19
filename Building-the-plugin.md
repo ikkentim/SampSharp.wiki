@@ -4,7 +4,7 @@
 - Open ```src/SampSharp.sln```
 - In the toolbar select ```Debug``  or ```Release```
 - In the Solution Explorer, right click on ```SampSharp > build.```
-- If you build in Debug mode, the library will be saved in ```environment/plugins``` . If you build in ```Release```  mode, the library wil be saved in ```src/Release```.
+- If you build in Debug mode, the library will be saved in ```env/plugins``` . If you build in ```Release```  mode, the library wil be saved in ```bin```.
 
 **Linux**
 
