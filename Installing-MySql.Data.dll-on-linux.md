@@ -13,3 +13,5 @@
                  description=".Net Framework Data Provider for MySQL"
                  type="MySql.Data.MySqlClient.MySqlClientFactory, MySql.Data, Version=6.9.4.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d" />
 ```
+
+[![Analytics](https://ga-beacon.appspot.com/UA-58691640-2/SampSharp/wiki.installing.mysql.data.on.linux?pixel)](https://github.com/igrigorik/ga-beacon)
