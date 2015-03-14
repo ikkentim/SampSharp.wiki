@@ -1,4 +1,4 @@
-*The instructions on [MySql's website](http://dev.mysql.com/doc/connector-net/en/connector-net-installation-unix.html) are a little outdated, there for a more complete set of instructions:*
+*The instructions on [MySql's website](http://dev.mysql.com/doc/connector-net/en/connector-net-installation-unix.html) are a little outdated, so here are a more complete set of instructions:*
 
 - Make sure you've got mono installed already. (type ```mono --version``` to check if it's installed and to see your current version)
 - Download and extract the latest mysql-connector-net-(version)-noinstall.zip from http://dev.mysql.com/downloads/connector/net/ (select Platform: .NET & Mono)
