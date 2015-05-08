@@ -9,5 +9,3 @@ Setup
 Snippets
 --------
 [Useful snippets](Useful-snippets)  
-
-.
