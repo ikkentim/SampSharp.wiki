@@ -13,5 +13,3 @@ To add this repository to your Visual Studio's Package Manager, follow these ins
 
 [LaGet]: https://github.com/ikkentim/LaGet
 [screenshot]: http://www.quick-screen.co.uk/gk0hwk
-
-[![Analytics](https://ga-beacon.appspot.com/UA-58691640-2/SampSharp/wiki.nuget?pixel)](https://github.com/igrigorik/ga-beacon)
