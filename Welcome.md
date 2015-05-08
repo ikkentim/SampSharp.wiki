@@ -1,3 +1,3 @@
 Welcome to the SampSharp documentation website.
 
-Click on [API](http://api.sampsharp.timpotze.nl) to view the API documentation.
+Select [API](http://api.sampsharp.timpotze.nl) in the menu to view the API documentation.
