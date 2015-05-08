@@ -1,12 +1,8 @@
-**Windows**
-- Download mono 3.10 [here](http://deploy.timpotze.nl/packages/mono-portable.zip) and extract the contents to your server's directory.
-- Download the plugin(sampsharp-*.zip) from the releases page.
-- Copy the contents of (sampsharp-*.zip) to your server's directory.
+To install SampSharp follow these steps.
 
-**Linux**
-
-- Install mono 3.10 or newer. You can find their instructions [here](http://www.mono-project.com/download/#download-lin).
-- Download the plugin(sampsharp-*.zip) from the releases page.
-- Copy the contents of (sampsharp-*.zip) to your server's directory.
-
-[![Analytics](https://ga-beacon.appspot.com/UA-58691640-2/SampSharp/installing?pixel)](https://github.com/igrigorik/ga-beacon)
+1. You need to install mono 3.10 or newer. To check which version of mono you have installed, type `mono --version` in your console.
+  - **Windows** You can download [this package](http://deploy.timpotze.nl/packages/mono-portable4.zip) and extract it's contents to your server directory.
+  - **Linux** On the [mono website](http://www.mono-project.com/download/#download-lin) you can find instructions on how to install mono for nearly every distro.
+2. Download the latest plugin(sampsharp-*.zip) from the [download page](https://github.com/ikkentim/SampSharp/releases) and extract it's contents to your server directory.  
+_At this time the linux plugin is not available on the releases page. You'll need to compile it yourself. For instructions on building the plugin, visit [the building page](https://github.com/ikkentim/SampSharp/wiki/building-the-plugin)_
+3. Rename server.cfg.template to server.cfg and configure it.
