@@ -15,7 +15,7 @@ Systems
 
 Miscellaneous 
 -------------
-[Installing MySql.Data.dll on linux](installing-mysql.data.dll-on-linux) 
+[Installing MySql.Data.dll on linux](installing-mysql.data.dll-on-linux)  
 [Useful snippets](Useful-snippets)  
 
 Contributing
