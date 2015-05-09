@@ -3,7 +3,11 @@ Setup
 -----
 [Installation](installation)  
 [Configuration](configuration)  
-[NuGet repository](nuget-repository)  
+[Package Manager](package-manager)  
+
+Basics
+------
+[Starting development](starting-development)
 
 Systems
 -------
