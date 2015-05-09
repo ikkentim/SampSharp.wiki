@@ -1,6 +1,6 @@
-[Install SA-MP](#install-sa-mp)  
-[Install Mono](#install-mono)  
-[Install SampSharp](#install-sampsharp)  
+- [Install SA-MP](#install-sa-mp)
+- [Install Mono](#install-mono)
+- [Install SampSharp](#install-sampsharp)
 
 Install SA-MP
 ------------------------
