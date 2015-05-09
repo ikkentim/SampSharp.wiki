@@ -1,5 +1,16 @@
-Defining and detection of parameter types
----
+- [Defining and Detecting Parameter Types](#defining-and-detecting-parameter-types)  
+- [Methods](#methods)  
+- [Permission Check](#permission-check)  
+- [Command Groups](#command-groups)  
+- [Ignore Case](#ignore-case)  
+- [Return Types](#return-types)  
+- [Inheriting the Command Class](#inheriting-the-command-class)  
+- [Custom Parameter Attributes](#custom-parameter-attributes)  
+- [Default Values](#default-values)  
+- [Usage Message](#usage-message)  
+
+Defining and Detecting Parameter Types
+--------------------------------------
 
 By default SA-MP# looks at the parameters of the method to determine the parameters of the command. The parameter types it can automatically detect are: `int`, `float`, `string`, `GtaPlayer` or any subclass of `GtaPlayer` and any enumerator(e.g. `VehicleModelType`).
 
@@ -11,7 +22,7 @@ public static void TellCommand(Player sender, Player receiver, string message)
     //.. 
 }
 ```
-In this example players can only send a single world to players using the /tell [receiver] [message] command.
+In this example players can only send a single world to players using the `/tell [receiver] [message]` command.
 
 If you want the string parameter to accept text instead of a single word, you need to mark it as a text parameter:
 ``` c#
@@ -42,7 +53,6 @@ public class DetectedCommand : Command
                 return type.IsEnum ? new EnumAttribute(name, type) : null; 
             }; 
 }
-
 ```
 
 So when it has resolved every parameter of the tell command, the method internally looks like this:
@@ -58,7 +68,7 @@ public static void TellCommand(Player sender, Player receiver, string message)
 ```
 
 Methods
----
+-------
 There are two places where you can define you commands: a static method anywhere in your code, or in your player class. I haven't checked this but AFAIK the command method must be public!
 
 ### Player class
@@ -259,7 +269,7 @@ But if you decide to create a sub class of Command, you need to create an instan
 //Somewhere near you initialization code... 
 new MyAwesomeCommand();  
 ```
-Creating custom parameter attributes
+Custom Parameter Attributes
 ---
 Lets say you have a `Street` class
 ``` c#
@@ -345,7 +355,7 @@ Usage: /tell [receiver] (times) (message)
 ```
 Notice the ( ) brackets instead of [ ]. This indicates that these parameters are optional.
 
-Usage Format message
+Usage Message
 ---
 If you enter invalid parameters you will be shown a "Usage" message. By default this message looks like this:
 ```
