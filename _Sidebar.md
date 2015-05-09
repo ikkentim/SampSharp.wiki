@@ -7,7 +7,7 @@ Setup
 
 Basics
 ------
-[Starting development](starting-development)
+[Starting Development](starting-development)
 
 Systems
 -------
