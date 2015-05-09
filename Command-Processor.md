@@ -12,9 +12,9 @@
 Defining and Detecting Parameter Types
 --------------------------------------
 
-By default SA-MP# looks at the parameters of the method to determine the parameters of the command. The parameter types it can automatically detect are: `int`, `float`, `string`, `GtaPlayer` or any subclass of `GtaPlayer` and any enumerator(e.g. `VehicleModelType`).
+By default SampSharp looks at the parameters of the method to determine the parameters of the command. The parameter types it can automatically detect are: `int`, `float`, `string`, `GtaPlayer` or any subclass of `GtaPlayer` and any enumerator(e.g. `VehicleModelType`).
 
-Notice that by default SA-MP# thinks that you want a single word as argument when a method accepts a `string`:
+Notice that by default SampSharp thinks that you want a single word as argument when a method accepts a `string`:
 ``` c#
 [Command("tell")] 
 public static void TellCommand(Player sender, Player receiver, string message) 
@@ -85,7 +85,7 @@ class Player : GtaPlayer
   //... 
 }  
 ```
-Notice the method is not static and should not accept a `Player sender` parameter as first argument. If you put a Player argument in there ( HelpCommand(Player x) ) SA-MP# will think it's an parameter of the command.
+Notice the method is not static and should not accept a `Player sender` parameter as first argument. If you put a Player argument in there ( HelpCommand(Player x) ) SampSharp will think it's an parameter of the command.
 
 ### A Static Method
 Can be placed in any public class. Accepts a Player as first parameter which is the sender
@@ -142,7 +142,7 @@ class Player : GtaPlayer
  
 Notice that in the Player class, the specified permission check method is not static, and accepts no parameters.
 
-If you return false in the permission check method, SA-MP# will not call the command. If you return true, it will.
+If you return false in the permission check method, SampSharp will not call the command. If you return true, it will.
 
 Command Groups
 ---
@@ -202,8 +202,6 @@ public static void AdminServerstatus(Player s) {}
 public static void AdminRestartserver(Player s) {}  
 ```
 
-*I've had problems with bugs in this system before. I am 99% sure I've fixed them all. If this is not the case, please sent me an issue or post here, I'll then fix it asap!*
-
 In the example above, I've given all command groups aliases and given the menu and kick commands a shortcut.
 It is also possible to give a command an alias:
 
@@ -232,7 +230,7 @@ As you can see, if you decide to call the command using the shortcut, you do not
 
 Ignore Case
 ---
-By default, SA-MP# ignores the case of commands both /help and /HeLP will call a command tagged with [Command("help")]. However, if you do not wish this to happen you can disable this:
+By default, SampSharp ignores the case of commands both /help and /HeLP will call a command tagged with [Command("help")]. However, if you do not wish this to happen you can disable this:
 
 ``` c#
 // the /CAPSLOCK command 
@@ -242,7 +240,7 @@ public static void something(Player s) {}
 
 Return types
 ---
-You can also make a command return a boolean. If it returns true, SA-MP# will assume the command has successfully been executed. If it returns false, SA-MP# will assume the command has not been executed and will show the "unknown command" message to the player.
+You can also make a command return a boolean. If it returns true, SampSharp will assume the command has successfully been executed. If it returns false, SampSharp will assume the command has not been executed and will show the "unknown command" message to the player.
 
 Example:
 ``` c#
@@ -264,7 +262,7 @@ https://github.com/ikkentim/SampShar...nds/Command.cs
 
 I'm not going to show an example of how to do this, because the system explained above is much easier, flexible and useful.
 
-But if you decide to create a sub class of Command, you need to create an instance of it once to allow SA-MP# to find it:
+But if you decide to create a sub class of Command, you need to create an instance of it once to allow SampSharp to find it:
 ``` c#
 //Somewhere near you initialization code... 
 new MyAwesomeCommand();  
@@ -318,7 +316,7 @@ public static void goto(Player sender, Street street)
 ```
 Notice you need to specify that 'street' is a Street using `[Street("street")]`
 
-If you want SA-MP# to automatically detect this, you need to add it to the parameter resolve delegate:
+If you want SampSharp to automatically detect this, you need to add it to the parameter resolve delegate:
 
 ``` c#
 //Somewhere near you initialization code... 
