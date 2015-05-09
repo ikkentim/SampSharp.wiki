@@ -1,13 +1,13 @@
-- [Defining and Detecting Parameter Types](#defining-and-detecting-parameter-types)  
-- [Methods](#methods)  
-- [Permission Check](#permission-check)  
-- [Command Groups](#command-groups)  
-- [Ignore Case](#ignore-case)  
-- [Return Types](#return-types)  
-- [Inheriting the Command Class](#inheriting-the-command-class)  
-- [Custom Parameter Attributes](#custom-parameter-attributes)  
-- [Default Values](#default-values)  
-- [Usage Message](#usage-message)  
+- [Defining and Detecting Parameter Types](#defining-and-detecting-parameter-types)
+- [Methods](#methods)
+- [Permission Check](#permission-check)
+- [Command Groups](#command-groups)
+- [Ignore Case](#ignore-case)
+- [Return Types](#return-types)
+- [Inheriting the Command Class](#inheriting-the-command-class)
+- [Custom Parameter Attributes](#custom-parameter-attributes)
+- [Default Values](#default-values)
+- [Usage Message](#usage-message)
 
 Defining and Detecting Parameter Types
 --------------------------------------
