@@ -1,6 +1,13 @@
-Configuration template
+- [Configuration Template](#configuration-template)  
+- [Plugin](#plugin)  
+- [Gamemode](#gamemode)  
+- [Debug symbols](#debug-symbols)  
+- [Encoding](#encoding)  
+- [Example configuration](#example-configuration)  
+
+Configuration Template
 ----------------------
-The SampSharp packages comes with a `server.cfg.template` file. You can either rename this file to `server.cfg` and configure it, or, if you don't want to loose your existing configuration, your can add to your existing configuration.
+The SampSharp package comes with a `server.cfg.template` file. You can either rename this file to `server.cfg` and configure it, or, if you don't want to loose your existing configuration, your can add to your existing configuration.
 
 Plugin
 ------
