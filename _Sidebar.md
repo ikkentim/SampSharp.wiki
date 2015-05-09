@@ -1,13 +1,13 @@
 
 Setup
 -----
-[Installation](installation)
-[Configuration](configuration)
+[Installation](installation)  
+[Configuration](configuration)  
 [NuGet repository](nuget-repository)  
 
 Systems
 -------
-[Command processor](command-processor)
+[Command processor](command-processor)  
 
 Miscellaneous 
 -------------
