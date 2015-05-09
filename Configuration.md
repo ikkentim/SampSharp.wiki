@@ -1,9 +1,9 @@
-- [Configuration Template](#configuration-template)  
-- [Plugin](#plugin)  
-- [Gamemode](#gamemode)  
-- [Debug symbols](#debug-symbols)  
-- [Encoding](#encoding)  
-- [Example configuration](#example-configuration)  
+- [Configuration Template](#configuration-template)
+- [Plugin](#plugin)
+- [Gamemode](#gamemode)
+- [Debug symbols](#debug-symbols)
+- [Encoding](#encoding)
+- [Example configuration](#example-configuration)
 
 Configuration Template
 ----------------------
