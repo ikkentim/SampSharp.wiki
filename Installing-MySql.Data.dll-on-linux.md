@@ -8,7 +8,7 @@
 - Locate the section ```<system.data>```.
 - Inside ```<DbProviderFactories>```, add the following. If you have a MySql Connector/Net version other than 6.9.4.0, change the ```Version``` field accordingly.
 
-``` XML
+``` xml
 <add name="MySQL Data Provider" invariant="MySql.Data.MySqlClient"
                  description=".Net Framework Data Provider for MySQL"
                  type="MySql.Data.MySqlClient.MySqlClientFactory, MySql.Data, Version=6.9.4.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d" />
