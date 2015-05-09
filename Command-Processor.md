@@ -42,6 +42,7 @@ public class DetectedCommand : Command
             }; 
 }
 ```
+
 So when it has resolved every parameter of the tell command, the method internally looks like this:
 
 ``` c#
