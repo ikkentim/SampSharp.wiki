@@ -1,11 +1,19 @@
 
 Setup
 -----
-[Building the plugin](building-the-plugin)  
-[Installing MySql.Data.dll on linux](Installing-MySql.Data.dll-on-linux)  
-[Installing SampSharp and requirements](Installing-SampSharp-and-requirements)  
-[NuGet repository](NuGet-repository)  
+[Installation](installation)
+[Configuration](configuration)
+[NuGet repository](nuget-repository)  
 
-Snippets
---------
+Systems
+-------
+[Command processor](command-processor
+
+Miscellaneous 
+-------------
+[Installing MySql.Data.dll on linux](installing-mysql.data.dll-on-linux) 
 [Useful snippets](Useful-snippets)  
+
+Contributing
+------------
+[Building the plugin](building-the-plugin)   
