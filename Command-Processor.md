@@ -23,6 +23,7 @@ public static void TellCommand(Player sender, Player receiver, string message)
 }  
 ```
 It might be good to know that what actually happens when a command is loaded, is that it calls the following delegate for every parameter that does not yet have an attribute associated with it:
+
 ``` c#
 public class DetectedCommand : Command 
 { 
@@ -41,6 +42,7 @@ public class DetectedCommand : Command
                 return type.IsEnum ? new EnumAttribute(name, type) : null; 
             }; 
 }
+
 ```
 
 So when it has resolved every parameter of the tell command, the method internally looks like this:
