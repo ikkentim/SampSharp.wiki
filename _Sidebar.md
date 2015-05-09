@@ -1,9 +1,9 @@
 
 Setup
 -----
-[Installation](installation)  
-[Configuration](configuration)  
-[NuGet repository](nuget-repository)  
+[Installation](installation)
+[Configuration](configuration)
+[NuGet repository](nuget-repository)
 
 Systems
 -------
