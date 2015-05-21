@@ -1,4 +1,9 @@
-**Windows**
+- [Windows](#windows)
+- [Linux](#linux)
+
+Windows
+-------
+Precompiled binaries of latest stable version of the plugin are available on the [releases](https://github.com/ikkentim/SampSharp/releases) page.
 
 - Download visual studio (if you haven't already)
 - Open ```src/SampSharp.sln```
@@ -6,8 +11,8 @@
 - In the Solution Explorer, right click on ```SampSharp > build.```
 - If you build in Debug mode, the library will be stored in ```env/plugins``` . If you build in ```Release```  mode, the library will be stored in ```bin```.
 
-**Linux**
-
+Linux
+-----
 *The following guide is written specifically for Ubuntu, you might need to use some different commands for other linux distributions*
 
 - Install premake4, g++ and mono: ```sudo apt-get install premake4 g++ mono-complete```
