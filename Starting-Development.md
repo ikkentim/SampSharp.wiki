@@ -1,5 +1,8 @@
 - [Introduction](introduction)
 - [Folder Structure](folder-structure)
+- [Referencing the Framework](referencing-the-framework)
+- [Project Debug Settings](project-debug-settings)
+- [Defining the Entry Point](defining-the-entry-point)
 
 Introduction
 ------------
@@ -46,8 +49,8 @@ YourGamemode/
         YourGamemode.sln
 ```
 
-Add dependencies
-----------------
+Referencing the Framework
+-------------------------
 To be able to interact with the server, you need to add the framework to your project's references.
 
 1. Open your project using Visual Studio.
@@ -56,7 +59,7 @@ To be able to interact with the server, you need to add the framework to your pr
 1. Under `Online` select the SampSharp repository.
 1. Click on `Framework for SA-MP#` and click on Install.
 
-Project debug settings
+Project Debug Settings
 ----------------------
 To be able to let the `Start Debugging (F5)` button start the server, you need to configure your project.
 
@@ -69,12 +72,13 @@ To be able to let the `Start Debugging (F5)` button start the server, you need t
 1. Under `Start action` select and set `Start external program` to the path to your `samp-server.exe` using the browse(`...`) button.
 1. Under `Start Options` set `Working directory` to `..`.
 
-Entry point
------------
+Defining the Entry Point
+------------------------
 You can now create the entry point of your gamemode.
 In you project, create a class named `GameMode` and let it inherit the `BaseMode` class.
+Next, you need to configure this entry point in your server.cfg. See the [Configuration](configuration) page for details.
 
-Here is an simple starting template:
+Here is a simple GameMode class:
 
 ``` C#
 public class GameMode : BaseMode
