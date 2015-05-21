@@ -4,7 +4,7 @@ Setup
 [Installation](installation)  
 [Configuration](configuration)  
 [Package Manager](package-manager)  
-[Building the plugin](building-the-plugin)  
+[Building the Plugin](building-the-plugin)  
 
 Basics
 ------
@@ -12,7 +12,7 @@ Basics
 
 Systems
 -------
-[Command processor](command-processor)  
+[Command Processor](command-processor)  
 
 Miscellaneous 
 -------------
