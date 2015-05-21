@@ -1,8 +1,8 @@
-- [Introduction](introduction)
-- [Folder Structure](folder-structure)
-- [Referencing the Framework](referencing-the-framework)
-- [Project Debug Settings](project-debug-settings)
-- [Defining the Entry Point](defining-the-entry-point)
+- [Introduction](#introduction)
+- [Folder Structure](#folder-structure)
+- [Referencing the Framework](#referencing-the-framework)
+- [Project Debug Settings](#project-debug-settings)
+- [Defining the Entry Point](#defining-the-entry-point)
 
 Introduction
 ------------
