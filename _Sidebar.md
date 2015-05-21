@@ -4,6 +4,7 @@ Setup
 [Installation](installation)  
 [Configuration](configuration)  
 [Package Manager](package-manager)  
+[Building the plugin](building-the-plugin)  
 
 Basics
 ------
@@ -20,4 +21,4 @@ Miscellaneous
 
 Contributing
 ------------
-[Building the plugin](building-the-plugin)   
+[Documentation](documentation)  
