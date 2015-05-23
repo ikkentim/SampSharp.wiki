@@ -6,7 +6,7 @@
 
 Introduction
 ------------
-This chapter is contains a few tips and tricks for setting up your development environment. We assume you are running windows, you have already installed [Visual Studio](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx), the [NuGet package repository](package-manager), [the SA-MP server, Mono and SampSharp](installation).
+This chapter contains a few tips and tricks for setting up your development environment. We assume you are running windows, you have already installed [Visual Studio](https://www.visualstudio.com/en-us/products/visual-studio-community-vs.aspx), the [NuGet package repository](package-manager), [the SA-MP server, Mono and SampSharp](installation).
 
 Folder Structure
 ----------------
