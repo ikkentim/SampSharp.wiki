@@ -3,7 +3,7 @@
 
 Connect to the repository
 ----------------------------
-SampSharp hosts it own [NuGet package repository](http://nuget.timpotze.nl) which is contains the framework and various other SampSharp related packages.
+SampSharp hosts it own [NuGet package repository](http://nuget.timpotze.nl) which contains the framework and various other SampSharp related packages.
 
 To add this repository to your Visual Studio's Package Manager, follow these instructions:
 
