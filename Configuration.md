@@ -27,7 +27,7 @@ Debug symbols
 -------------
 If any errors occur in your gamemode, SampSharp will try to print the error and stack trace to the console. To display information such as file names and line numbers, SampSharp will need a `.mdb` symbols file. If you use Visual Studio to develop your gamemode, Visual Studio will automatically generate `.pdb` symbol files. The plugin can convert these files for you, but you'll need to specify which files need to be converted. To do this, add the following line to your `server.cfg` file:
 ```
-symbols gamemode/YourGameMode.dll
+symbols YourGameMode.dll
 ```
 Change YourGameMode.dll to the file name of your gamemode. If you need multiple symbol files to be converted, add them, seperated by a single space, to the same line.
 
