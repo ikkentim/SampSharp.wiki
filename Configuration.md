@@ -60,6 +60,7 @@ SampSharp currently supports the following codepages:
 | 1256       | windows-1256 | ANSI Arabic; Arabic (Windows)                    |
 | 1257       | windows-1257 | ANSI Baltic; Baltic (Windows)                    |
 | 1258       | windows-1258 | ANSI/OEM Vietnamese; Vietnamese (Windows)        |
+
 (*Source: [https://msdn.microsoft.com/en-us/goglobal/bb964653.aspx](https://msdn.microsoft.com/en-us/goglobal/bb964653.aspx)*)
 
 Example configuration
