@@ -75,7 +75,9 @@ To be able to let the `Start Debugging (F5)` button start the server, you need t
 Defining the Entry Point
 ------------------------
 You can now create the entry point of your gamemode.
-In you project, create a class named `GameMode` and let it inherit the `BaseMode` class.
+In you project, create a class named `GameMode`.
+Let it inherit the `BaseMode` class by adding the following line:
+using SampSharp.GameMode;
 Next, you need to configure this entry point in your server.cfg. See the [Configuration](configuration) page for details.
 
 Here is a simple GameMode class:
