@@ -76,15 +76,14 @@ Defining the Entry Point
 ------------------------
 You can now create the entry point of your gamemode.
 In you project, create a class named `GameMode`.
-Let it inherit the `BaseMode` class by adding the following line:
-using SampSharp.GameMode;
-As we're going to use some Controllers, we need to inherit them too:
-using SampSharp.GameMode.Controllers;
 Next, you need to configure this entry point in your server.cfg. See the [Configuration](configuration) page for details.
 
 Here is a simple GameMode class:
 
 ``` C#
+using SampSharp.GameMode; // Contains BaseMode class
+using SampSharp.GameMode.Controllers; // Contains ControllerCollection class
+
 public class GameMode : BaseMode
 {
     #region Overrides of BaseMode
