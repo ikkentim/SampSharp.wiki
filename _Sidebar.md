@@ -17,7 +17,8 @@ Systems
 Miscellaneous 
 -------------
 [Installing MySql.Data.dll on linux](installing-mysql.data.dll-on-linux)  
-[Useful snippets](Useful-snippets)  
+[Useful snippets](useful-snippets)  
+[Converting Objects](converting-objects)
 
 Contributing
 ------------
