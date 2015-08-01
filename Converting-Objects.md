@@ -1,4 +1,6 @@
-Converting Incongnito's Streamer objects
+- [Converting Incongnito's Streamer Objects](#converting-incongnitos-streamer-objects)
+
+Converting Incongnito's Streamer Objects
 ----------------------------------------
 
 If you want to convert map object use the following as a custom output format on [http://www.convertffs.com/](http://www.convertffs.com/):
