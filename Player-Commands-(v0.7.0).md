@@ -1,6 +1,7 @@
 - [Introduction](#introduction)
 - [Decorating Methods](#decorating-methods)
 - [Custom Command Class](#custom-command-class)
+- [Parameters](#parameters)
 
 Introduction
 ------------
@@ -98,3 +99,155 @@ class GameMode : BaseMode
     }
 }
 ```
+
+Parameters
+----------
+The framework supports a number of parameter types by default: `int`, `float`, `string`, `BasePlayer`, a subclass of `BasePlayer` or any type of enumeration. The command text is automatically parsed for these types.
+
+``` c#
+class AnyClass
+{
+    [Command("hello")]
+    private static void SayHelloCommand(BasePlayer sender, BasePlayer player, int money)
+    {
+        player.SendClientMessage("{0} says hello and has given you ${1}!", player, money)
+        player.Money += money;
+    }
+
+    [Command("like")]
+    private static void LikeCommand(BasePlayer sender, VehicleModelType model)
+    {
+        BasePlayer.SendClientMessageToAll("{0} would like to have a {1}!", sender, model);
+    }
+}
+```
+
+The behavior of `string` parameters is a special case. If a non-last parameter of type `string` is parsed, only a *single* word (separated by a space) is taken. If a last parameter of type `string` is parsed, the whole remainder of the command text is taken.
+
+``` c#
+class AnyClass
+{
+    [Command("repeat")]
+    private void RepeatCommand(string word, int times)
+    {
+        // `/repeat hello 2` prints `hello` twice.
+
+        for(var i = 0; i < times; i++)
+            sender.SendClientMessage(word);
+    }
+
+    [Command("like")]
+    private static void LikeCommand(BasePlayer sender, string message)
+    {
+        // `/like big guns` prints `John Doe likes big guns!`.
+
+        BasePlayer.SendClientMessageToAll("{0} likes {1}!", sender, message);
+    }
+}
+```
+
+Custom Parameter Types
+----------------------
+If you'd like a parameter to be parsed in a non-default way you can explicitly specify the parser.
+
+``` c#
+class AnyClass
+{
+    [Command("repeat")]
+    private void RepeatCommand(BasePlaye sender, [ParameterType(typeof(WordCommandParameterType))]string word)
+    {
+        // `/repeat hello world` still only prints `hello` twice. `world` is discarded.
+
+        for(var i = 0; i < 2; i++)
+            sender.SendClientMessage(word);
+    }
+}
+```
+
+It is also possible to write your own parsers.
+
+``` c#
+class CustomCommandParameterType : ICommandParameterType
+{
+    #region Implementation of ICommandParameterType
+
+    /// <summary>
+    ///     Gets the value for the occurance of this parameter type at the start of the commandText. The processed text will be
+    ///     removed from the commandText.
+    /// </summary>
+    /// <param name="commandText">The command text.</param>
+    /// <param name="output">The output.</param>
+    /// <returns>true if parsed successfully; false otherwise.</returns>
+    public bool GetValue(ref string commandText, out object output)
+    {
+        output = null;
+                
+        // Can't parse without intput.
+        if (string.IsNullOrWhiteSpace(commandText))
+            return false;
+
+        // Get the first word.
+        var word = commandText.TrimStart().Split(' ').First();
+
+        // Set the output (color) based on the input.
+        switch (word.ToLower())
+        {
+            case "red":
+                output = Color.Red;
+                break;
+            case "green":
+                output = Color.Green;
+                break;
+            case "blue":
+                output = Color.Blue;
+                break;
+        }
+
+        // Remove the word from the input and trim the start.
+        if (output != null)
+        {
+            commandText = commandText.Substring(word.Length).TrimStart();
+            return true;
+        }
+
+        return false;
+    }
+
+    #endregion
+}
+
+class AnyClass
+{
+    [Command("repeat")]
+    private static void RepeatCommand(BasePlayer sender, [ParameterType(typeof(CustomCommandParameterType))]Color color)
+    {
+        // `/repeat red` prints `Hello!` in red.
+
+        sender.SendClientMessage(color, "Hello!");
+    }
+}
+```
+
+Return Values
+-------------
+
+Permissions
+-----------
+
+Grouping Commands
+-----------------
+
+Default Values
+--------------
+
+Overloading Commands
+--------------------
+
+Ignore Case
+-----------
+
+Usage Message
+-------------
+
+Overriding Default Behavior
+----------------------------
