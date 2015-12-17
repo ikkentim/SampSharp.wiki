@@ -218,7 +218,7 @@ class AnyClass
 
 Return Values
 -------------
-The command manager accepts two return types: `void` and `bool`. If the `void` return type is used. The command manager assumes that the execution has successfully concluded. If a `bool` return type is used the command manager assume the same if `true` is returned. If `false` is returned, the default `SERVER: Unknown command` message is displayed.
+The command manager accepts two return types: `void` and `bool`. If the `void` return type is used the command manager assumes that the execution has successfully concluded. If a `bool` return type is used the command manager assume the same if `true` is returned. If `false` is returned, the default `SERVER: Unknown command` message is displayed.
 
 ``` c#
 class AnyClass
