@@ -50,7 +50,43 @@ class MyPlayer : BasePlayer
 
 Naming
 ------
-TODO naming + display name + shortcut
+You can specify different types of names to commands. Each of these types have a different purpose.
+
+### Names
+You can give a command multiple names simply by listing them all within the `Command` attribute. The following command is available via `/admin vehicle [model]`, `/admin veh [model]` and `/admin v [model]`.
+
+``` c#
+[CommandGroup("admin")]
+class AnyClass
+{
+    [Command("vehicle", "veh", "v")]
+    private static void SpawnVehicleCommand(BasePlayer sender, VehicleModelType model)
+    {
+        //...
+    }
+}
+```
+
+### Display Name
+If a command has multiple names, you can specify the display name which will, for example, be used in the usage message.
+``` c#
+[Command("vehicle", "veh", "v", DisplayName = "v")]
+```
+
+### Shortcut
+If a command is in a group, but you also want to give it a short command, you can specify a shortcut. The following command is available via `/admin vehicle [model]`, `/admin veh [model]` and `/v [model]` (the shortcut).
+
+``` c#
+[CommandGroup("admin")]
+class AnyClass
+{
+    [Command("vehicle", "veh", Shortcut = "v", DisplayName = "v")]
+    private static void SpawnVehicleCommand(BasePlayer sender, VehicleModelType model)
+    {
+        //...
+    }
+}
+```
 
 Parameters
 ----------
@@ -195,9 +231,83 @@ class AnyClass
     }
 }
 ```
+
 Grouping Commands
 -----------------
-TODO
+In order to keep commands organized, you can group them. This is an optional feature and can be used if desired.
+
+``` c#
+[CommandGroup("admin"))]
+class AdminCommandsClass
+{
+    [Command("spawn")]
+    private static void SpawnCommand(BasePlayer sender)
+    {
+        // Command: `admin spawn`
+        // Spawn a car for this admin...
+    }
+
+    [Command("restart"))]
+    private static void RestartCommand(BasePlayer sender)
+    {
+        // Command: `/admin restart`
+        // Restart the server...
+    }
+
+    [Command("tell"))]
+    private static void RestartCommand(BasePlayer sender)
+    {
+        // Command: `/admin tell`
+        // Tell something...
+    }
+}
+```
+
+Command groups can also be nested or assigned synonyms.
+
+``` c#
+[CommandGroup("admin"))]
+class AdminCommandsClass
+{
+    [CommandGroup("vehicle", "veh)]
+    class AdminVehicleCommandsClass
+    {
+        [Command("spawn")]
+        private static void SpawnCommand(BasePlayer sender)
+        {
+            // Command: `/admin vehicle spawn` or `/admin veh spawn`
+            // Spawn a car for this admin...
+        }
+
+        [Command("delete"))]
+        private static void DeleteCommand(BasePlayer sender, int vehicleid)
+        {
+            // Command: `/admin vehicle delete` or `/admin veh delete`
+            // Delete a vehicle ...
+        }
+    }
+}
+```
+
+Command groups can be assigned to specific methods in various ways.
+
+``` c#
+class AnyClass
+{
+    [Command("alpha bravo")]
+    private static void BravoACommand(BasePlayer sender)
+    {
+        // Command: `/alpha bravo`
+    }
+
+    [CommandGroup("alpha")]
+    [Command("bravo")]
+    private static void BravoBCommand(BasePlayer sender)
+    {
+        // Command: `/alpha bravo`
+    }
+}
+```
 
 Permissions
 -----------
