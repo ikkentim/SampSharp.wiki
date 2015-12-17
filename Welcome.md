@@ -7,3 +7,5 @@ The plugin works both on Linux and Windows. The framework contains various class
 SampSharp provides wrappers for existing plugins (currently only the streamer plugin) and a number of resources for writing wrappers for existing plugins. There are also a small number of example gamemodes available.
 
 Select [API](http://api.sampsharp.timpotze.nl) in the menu to view the API documentation.
+
+Forum topic: [http://forum.sa-mp.com/showthread.php?t=511686](http://forum.sa-mp.com/showthread.php?t=511686)
