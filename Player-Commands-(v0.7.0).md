@@ -230,12 +230,93 @@ class AnyClass
 
 Return Values
 -------------
+The command manager accepts two return types: `void` and `bool`. If the `void` return type is used. The command manager assumes that the execution has successfully concluded. If a `bool` return type is used the command manager assume the same if `true` is returned. If `false` is returned, the default `SERVER: Unknown command` message is displayed.
+
+``` c#
+class AnyClass
+{
+    [Command("useless")]
+    private static bool RepeatCommand(BasePlayer sender)
+    {
+        // Always prints `SERVER: Unknown command`
+        return false;
+    }
+}
+```
+Grouping Commands
+-----------------
 
 Permissions
 -----------
+It is possible to indicate that a specific permission is required to execute a command. By default, there are two permission checkers: `RemoteAdminPermissionChecker` and `RemoteAdminWithoutMessagePermissionChecker`.
 
-Grouping Commands
------------------
+If a permission checker does not specify a 'permission denied'-message, the command manager will look for an alternative command. If a message has been specified, the message will be displayed when the player attempts to invoke the command with insufficient permissions.
+
+Permission checks can also be manually written.
+
+``` c#
+public class RichPermissionChecker : IPermissionChecker
+{
+    #region Implementation of IPermissionChecker
+
+    /// <summary>
+    ///     Gets the message displayed when the player is denied permission.
+    /// </summary>
+    public string Message
+    {
+        get { return "You need at least $1000 to run this command."; }
+    }
+
+    /// <summary>
+    ///     Checks the permission for the specified player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <returns>true if allowed; false if denied.</returns>
+    public bool Check(BasePlayer player)
+    {
+        return player.Money > 1000;
+    }
+    #endregion
+}
+
+class AnyClass
+{
+    [Command("amirich", PermissionChecker = typeof(RichPermissionChecker))]
+    private static void RichCommand(BasePlayer sender)
+    {
+        sender.SendClientMessage("You are rich!");
+    }
+
+    [Command("admin", PermissionChecker = typeof(RemoteAdminWithoutMessagePermissionChecker))]
+    private static void AdminCommand(BasePlayer sender)
+    {
+        // If a player tries to invoke this command, but isn't an admin, the command manager will look for a different overload of this command.
+        sender.SendClientMessage("Admin stuff...");
+    }
+}
+```
+
+Permission checks can also be assigned to command group to indicate that all member of the group require a certain permission.
+
+``` c#
+[CommandGroup("admin", PermissionChecker = typeof(RemoteAdminWithoutMessagePermissionChecker))]
+class AdminCommandsClass
+{
+    [Command("spawn")]
+    private static void SpawnCommand(BasePlayer sender)
+    {
+        // Command: `admin spawn`
+        // Spawn a car for this admin...
+    }
+
+    [Command("restart"))]
+    private static void RestartCommand(BasePlayer sender)
+    {
+        // Command: `admin restart`
+        // Restart the server...
+    }
+}
+```
 
 Default Values
 --------------
