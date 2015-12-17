@@ -353,7 +353,8 @@ class AnyClass
     [Command("admin", PermissionChecker = typeof(RemoteAdminWithoutMessagePermissionChecker))]
     private static void AdminCommand(BasePlayer sender)
     {
-        // If a player tries to invoke this command, but isn't an admin, the command manager will look for a different overload of this command.
+        // If a player tries to invoke this command, but isn't an admin,
+        // the command manager will look for a different overload of this command.
         sender.SendClientMessage("Admin stuff...");
     }
 }
@@ -390,7 +391,10 @@ class AnyClass
     [Command("repeat")]
     private static void RepeatCommand(BasePlayer sender string word, int times = 1)
     {
-        // Command: `/repeat [word] <times>`. `/repeat hello` prints `hello` once. `/repeat hello 2` prints `hello` twice.
+        // Command: `/repeat [word] <times>`. 
+        // `/repeat hello` prints `hello` once. 
+        // `/repeat hello 2` prints `hello` twice.
+
         for(var i = 0; i < times; i++)
             sender.SendClientMessage(word);
     }
