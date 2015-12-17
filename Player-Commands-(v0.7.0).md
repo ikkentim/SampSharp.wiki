@@ -48,57 +48,9 @@ class MyPlayer : BasePlayer
 }
 ```
 
-Custom Command Class
---------------------
-A command can manually be defined by creating a class which implements `ICommand`. The commands can be registered to the `CommandManager` using the `CommandManager.Register` method.
-
-``` c#
-class CustomCommand : ICommand
-{
-    #region Implementation of ICommand
-
-    /// <summary>
-    ///     Determines whether this instance can be invoked by the specified player.
-    /// </summary>
-    /// <param name="player">The player.</param>
-    /// <param name="commandText">The command text.</param>
-    /// <returns>A value indicating whether this instance can be invoked.</returns>
-    public CommandCallableResponse CanInvoke(BasePlayer player, string commandText)
-    {
-        // If the player is an admin and the command text equals "/admin" allow the player to invoke this command.
-        return player.IsAdmin && commandText == "/admin"
-            ? CommandCallableResponse.True
-            : CommandCallableResponse.False;
-    }
-
-    /// <summary>
-    ///     Invokes this command.
-    /// </summary>
-    /// <param name="player">The player.</param>
-    /// <param name="commandText">The command text.</param>
-    /// <returns>true on success; false otherwise.</returns>
-    public bool Invoke(BasePlayer player, string commandText)
-    {
-        // Send a friendly message to the caller.
-        player.SendClientMessage("You are an admin!");
-        return true;
-    }
-
-    #endregion
-}
-
-class GameMode : BaseMode
-{
-    protected override void OnInitialized(EventArgs args)
-    {
-        // Get the instance of the command manager.
-        var commandManager = Services.GetService<ICommandsManager>();
-
-        // Register an instance of CustomCommand to the command manager.
-        commandManager.Register(new CustomCommand());
-    }
-}
-```
+Naming
+------
+TODO naming + display name + shortcut
 
 Parameters
 ----------
@@ -245,6 +197,7 @@ class AnyClass
 ```
 Grouping Commands
 -----------------
+TODO
 
 Permissions
 -----------
@@ -320,15 +273,72 @@ class AdminCommandsClass
 
 Default Values
 --------------
+TODO
 
 Overloading Commands
 --------------------
+TODO
 
 Ignore Case
 -----------
+TODO
 
 Usage Message
 -------------
+TODO
 
 Overriding Default Behavior
 ----------------------------
+TODO
+
+Custom Command Class
+--------------------
+A command can manually be defined by creating a class which implements `ICommand`. The commands can be registered to the `CommandManager` using the `CommandManager.Register` method.
+
+``` c#
+class CustomCommand : ICommand
+{
+    #region Implementation of ICommand
+
+    /// <summary>
+    ///     Determines whether this instance can be invoked by the specified player.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="commandText">The command text.</param>
+    /// <returns>A value indicating whether this instance can be invoked.</returns>
+    public CommandCallableResponse CanInvoke(BasePlayer player, string commandText)
+    {
+        // If the player is an admin and the command text equals "/admin" allow the player to invoke this command.
+        return player.IsAdmin && commandText == "/admin"
+            ? CommandCallableResponse.True
+            : CommandCallableResponse.False;
+    }
+
+    /// <summary>
+    ///     Invokes this command.
+    /// </summary>
+    /// <param name="player">The player.</param>
+    /// <param name="commandText">The command text.</param>
+    /// <returns>true on success; false otherwise.</returns>
+    public bool Invoke(BasePlayer player, string commandText)
+    {
+        // Send a friendly message to the caller.
+        player.SendClientMessage("You are an admin!");
+        return true;
+    }
+
+    #endregion
+}
+
+class GameMode : BaseMode
+{
+    protected override void OnInitialized(EventArgs args)
+    {
+        // Get the instance of the command manager.
+        var commandManager = Services.GetService<ICommandsManager>();
+
+        // Register an instance of CustomCommand to the command manager.
+        commandManager.Register(new CustomCommand());
+    }
+}
+```
