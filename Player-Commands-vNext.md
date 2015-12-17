@@ -383,7 +383,19 @@ class AdminCommandsClass
 
 Default Values
 --------------
-TODO
+You can make tailing parameters optional by specifying a default value.
+``` c#
+class AnyClass
+{
+    [Command("repeat")]
+    private static void RepeatCommand(BasePlayer sender string word, int times = 1)
+    {
+        // Command: `/repeat [word] <times>`. `/repeat hello` prints `hello` once. `/repeat hello 2` prints `hello` twice.
+        for(var i = 0; i < times; i++)
+            sender.SendClientMessage(word);
+    }
+}
+```
 
 Overloading Commands
 --------------------
