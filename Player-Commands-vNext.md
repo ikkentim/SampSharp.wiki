@@ -389,7 +389,7 @@ You can make tailing parameters optional by specifying a default value.
 class AnyClass
 {
     [Command("repeat")]
-    private static void RepeatCommand(BasePlayer sender string word, int times = 1)
+    private static void RepeatCommand(BasePlayer sender, string word, int times = 1)
     {
         // Command: `/repeat [word] <times>`. 
         // `/repeat hello` prints `hello` once. 
@@ -403,15 +403,56 @@ class AnyClass
 
 Overloading Commands
 --------------------
-TODO
+You can specify different overloads of a single command with different arguments. 
+
+**Be aware!** If one overload ends, for example, with a string and the other with a number, eg. `/test [message]` and `/test [number]`, then a call with command text `/test 1337` might be handled by `/test [message]`!
+
+``` c#
+class AnyClass
+{
+    [Command("transfer")]
+    private static void TransferCommand(BasePlayer sender, int amount)
+    {
+        sender.SendClientMessage("You entered amount: {0}", amount);
+    }
+    [Command("transfer")]
+    private static void TransferCommand(BasePlayer sender, string word, amount)
+    {
+        sender.SendClientMessage("You entered amount: {0} and word: {1}", amount, word);
+    }
+}
+```
 
 Ignore Case
 -----------
-TODO
+By default the case of a command is ignored. Both `/help` and `/HeLP` will be handled by a command marked `[Command("help")]`. If you do not want the case to be ignored, set IgnoreCase to false.
+
+``` c#
+class AnyClass
+{
+    [Command("HELP", IgnoreCase = false)]
+    private static void HelpCommand(BasePlayer sender, int amount)
+    {
+        sender.SendClientMessage("SO YOU NEED HELP???");
+    }
+}
+```
 
 Usage Message
 -------------
-TODO
+By default, the command manager automatically constructs a usage message if the user failed to enter a properly formatted command. You can override the default usage message by specifying the UsageMessage value in the `Command` attribute.
+
+``` c#
+class AnyClass
+{
+    [Command("help", UsageMessage = "Usage: /help [lots] [of] [arguments] [here(STRING)]")]
+    private static void HelpCommand(BasePlayer sender, int lots, int of, int arguments, string here)
+    {
+        //
+    }
+}
+```
+
 
 Overriding Default Behavior
 ----------------------------
