@@ -269,7 +269,7 @@ Command groups can also be nested or assigned synonyms.
 [CommandGroup("admin"))]
 class AdminCommandsClass
 {
-    [CommandGroup("vehicle", "veh)]
+    [CommandGroup("vehicle", "veh")]
     class AdminVehicleCommandsClass
     {
         [Command("spawn")]
