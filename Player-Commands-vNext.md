@@ -70,10 +70,7 @@ You can give a command multiple names simply by listing them all within the `Com
 class AnyClass
 {
     [Command("vehicle", "veh", "v")]
-    private static void SpawnVehicleCommand(BasePlayer sender, VehicleModelType model)
-    {
-        //...
-    }
+    private static void SpawnVehicleCommand(BasePlayer sender, VehicleModelType model) { }
 }
 ```
 
@@ -91,10 +88,7 @@ If a command is in a group, but you also want to give it a short command, you ca
 class AnyClass
 {
     [Command("vehicle", "veh", Shortcut = "v", DisplayName = "v")]
-    private static void SpawnVehicleCommand(BasePlayer sender, VehicleModelType model)
-    {
-        //...
-    }
+    private static void SpawnVehicleCommand(BasePlayer sender, VehicleModelType model) { }
 }
 ```
 
@@ -146,13 +140,14 @@ class AnyClass
 
 Custom Parameter Types
 ----------------------
+### Specifying Parser
 If you'd like a parameter to be parsed in a non-default way you can explicitly specify the parser.
 
 ``` c#
 class AnyClass
 {
     [Command("repeat")]
-    private void RepeatCommand(BasePlaye sender, [ParameterType(typeof(WordCommandParameterType))]string word)
+    private void RepeatCommand(BasePlaye sender, [Parameter(typeof(WordType))]string word)
     {
         // `/repeat hello world` still only prints `hello` twice. `world` is discarded.
 
@@ -162,10 +157,11 @@ class AnyClass
 }
 ```
 
+### Writing Parsers
 It is also possible to write your own parsers.
 
 ``` c#
-class CustomCommandParameterType : ICommandParameterType
+class CustomType : ICommandParameterType
 {
     #region Implementation of ICommandParameterType
 
@@ -176,7 +172,7 @@ class CustomCommandParameterType : ICommandParameterType
     /// <param name="commandText">The command text.</param>
     /// <param name="output">The output.</param>
     /// <returns>true if parsed successfully; false otherwise.</returns>
-    public bool GetValue(ref string commandText, out object output)
+    public bool Parse(ref string commandText, out object output)
     {
         output = null;
                 
@@ -217,7 +213,7 @@ class CustomCommandParameterType : ICommandParameterType
 class AnyClass
 {
     [Command("repeat")]
-    private static void RepeatCommand(BasePlayer sender, [ParameterType(typeof(CustomCommandParameterType))]Color color)
+    private static void RepeatCommand(BasePlayer sender, [Parameter(typeof(CustomType))]Color color)
     {
         // `/repeat red` prints `Hello!` in red.
 
@@ -246,6 +242,8 @@ Grouping Commands
 -----------------
 In order to keep commands organized, you can group them. This is an optional feature and can be used if desired.
 
+### CommandGroup Attribute
+
 ``` c#
 [CommandGroup("admin"))]
 class AdminCommandsClass
@@ -273,6 +271,7 @@ class AdminCommandsClass
 }
 ```
 
+### Nesting
 Command groups can also be nested or assigned synonyms.
 
 ``` c#
@@ -299,6 +298,7 @@ class AdminCommandsClass
 }
 ```
 
+### Assign Group to Method
 Command groups can be assigned to specific methods in various ways.
 
 ``` c#
@@ -321,7 +321,7 @@ class AnyClass
 
 Permissions
 -----------
-It is possible to indicate that a specific permission is required to execute a command. By default, there are two permission checkers: `RemoteAdminPermissionChecker` and `RemoteAdminWithoutMessagePermissionChecker`.
+It is possible to indicate that a specific permission is required to execute a command. By default, there are two permission checkers: `AdminChecker` and `SilentAdminChecker`.
 
 If a permission checker does not specify a 'permission denied'-message, the command manager will look for an alternative command. If a message has been specified, the message will be displayed when the player attempts to invoke the command with insufficient permissions.
 
@@ -443,14 +443,14 @@ class AnyClass
     [Command("HELP", IgnoreCase = false)]
     private static void HelpCommand(BasePlayer sender, int amount)
     {
-        sender.SendClientMessage("SO YOU NEED HELP???");
+        sender.SendClientMessage("YOU ENTERED HELP IN UPPER CASE");
     }
 }
 ```
 
 Usage Message
 -------------
-By default, the command manager automatically constructs a usage message if the user failed to enter a properly formatted command. You can override the default usage message by specifying the UsageMessage value in the `Command` attribute.
+By default, the command manager automatically constructs a usage message if the user failed to enter a properly formatted command. You can override the default usage message by specifying the `UsageMessage` value in the `Command` attribute.
 
 ``` c#
 class AnyClass
@@ -476,16 +476,6 @@ public class MyCommandManager : CommandsManager
 
     #region Overrides of CommandsManager
 
-    /// <summary>
-    ///     Creates a command.
-    /// </summary>
-    /// <param name="commandPaths">The command paths.</param>
-    /// <param name="displayName">The display name.</param>
-    /// <param name="ignoreCase">if set to <c>true</c> ignore the case the command.</param>
-    /// <param name="permissionCheckers">The permission checkers.</param>
-    /// <param name="method">The method.</param>
-    /// <param name="usageMessage">The usage message.</param>
-    /// <returns>The created command</returns>
     protected override ICommand CreateCommand(CommandPath[] commandPaths, string displayName, bool ignoreCase,
         IPermissionChecker[] permissionCheckers, MethodInfo method, string usageMessage)
     {
@@ -498,15 +488,6 @@ public class MyCommandManager : CommandsManager
 
 public class MyCommand : DefaultCommand
 {
-    /// <summary>
-    ///     Initializes a new instance of the <see cref="DefaultCommand" /> class.
-    /// </summary>
-    /// <param name="names">The names.</param>
-    /// <param name="displayName">The display name.</param>
-    /// <param name="ignoreCase">if set to <c>true</c> ignore the case of the command.</param>
-    /// <param name="permissionCheckers">The permission checkers.</param>
-    /// <param name="method">The method.</param>
-    /// <param name="usageMessage">The usage message.</param>
     public MyCommand(CommandPath[] names, string displayName, bool ignoreCase,
         IPermissionChecker[] permissionCheckers, MethodInfo method, string usageMessage)
         : base(names, displayName, ignoreCase, permissionCheckers, method, usageMessage)
@@ -515,13 +496,6 @@ public class MyCommand : DefaultCommand
 
     #region Overrides of DefaultCommand
 
-    /// <summary>
-    ///     Gets the type of the specified parameter.
-    /// </summary>
-    /// <param name="parameter">The parameter.</param>
-    /// <param name="index">The index.</param>
-    /// <param name="count">The count.</param>
-    /// <returns>The type of the parameter.</returns>
     protected override ICommandParameterType GetParameterType(ParameterInfo parameter, int index, int count)
     {
         // Override GetParameterType to use your own automatical detection of parameter types.
@@ -544,12 +518,6 @@ public class MyCommand : DefaultCommand
         return null;
     }
         
-    /// <summary>
-    ///     Sends the permission denied message for the specified permission checker.
-    /// </summary>
-    /// <param name="permissionChecker">The permission checker.</param>
-    /// <param name="player">The player.</param>
-    /// <returns>true on success; false otherwise.</returns>
     protected override bool SendPermissionDeniedMessage(IPermissionChecker permissionChecker, BasePlayer player)
     {
         // Override SendPermissionDeniedMessage to send permission denied messages in the way you prefer.
@@ -572,11 +540,6 @@ public class MyCommandController : CommandController
 {
     #region Overrides of CommandController
 
-    /// <summary>
-    ///     Registers the services this controller provides.
-    /// </summary>
-    /// <param name="gameMode">The game mode.</param>
-    /// <param name="serviceContainer">The service container.</param>
     public override void RegisterServices(BaseMode gameMode, GameModeServiceContainer serviceContainer)
     {
         // Register our own commands manager service instead of the default.
@@ -590,8 +553,7 @@ public class MyCommandController : CommandController
     #endregion
 }
 
-
-class GameMode : BaseMode
+public class GameMode : BaseMode
 {
     protected override void LoadControllers(ControllerCollection controllers)
     {
@@ -603,7 +565,6 @@ class GameMode : BaseMode
     }
 }
 ```
-
 
 Custom Command Class
 --------------------
