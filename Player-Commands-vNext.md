@@ -363,7 +363,7 @@ class AnyClass
 Permission checks can also be assigned to command group to indicate that all member of the group require a certain permission.
 
 ``` c#
-[CommandGroup("admin", PermissionChecker = typeof(RemoteAdminWithoutMessagePermissionChecker))]
+[CommandGroup("admin", PermissionChecker = typeof(SilentAdminChecker))]
 class AdminCommandsClass
 {
     [Command("spawn")]
