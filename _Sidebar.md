@@ -26,5 +26,5 @@ Contributing
 
 v0.7.0 Docs
 ------------
-*New docs written for v0.7.0*
-[Player Commands](player-commands-vnext)
+*New docs written for v0.7.0*  
+[Player Commands](player-commands-vnext)  
