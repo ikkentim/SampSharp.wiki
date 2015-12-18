@@ -350,7 +350,7 @@ class AnyClass
         sender.SendClientMessage("You are rich!");
     }
 
-    [Command("admin", PermissionChecker = typeof(RemoteAdminWithoutMessagePermissionChecker))]
+    [Command("admin", PermissionChecker = typeof(SilentAdminChecker))]
     private static void AdminCommand(BasePlayer sender)
     {
         // If a player tries to invoke this command, but isn't an admin,
