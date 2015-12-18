@@ -1,7 +1,17 @@
 - [Introduction](#introduction)
 - [Decorating Methods](#decorating-methods)
-- [Custom Command Class](#custom-command-class)
+- [Naming](#naming)
 - [Parameters](#parameters)
+- [Custom Parameter Types](#custom-parameter-types)
+- [Return Values](#return-values)
+- [Grouping Commands](#grouping-commands)
+- [Permissions](#permissions)
+- [Default Values](#default-values)
+- [Overloading Commands](#overloading-commands)
+- [Ignore Case](#ignore-case)
+- [Usage Message](#usage-message)
+- [Overriding Default Behavior](#overriding-default-behavior)
+- [Custom Command Class](#custom-command-class)
 
 Introduction
 ------------
