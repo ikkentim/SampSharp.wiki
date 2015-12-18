@@ -242,7 +242,8 @@ Grouping Commands
 -----------------
 In order to keep commands organized, you can group them. This is an optional feature and can be used if desired.
 
-### CommandGroup Attribute
+### Assign Group to Class
+In order to assign a command group to a class, attach a `CommandGroup` attribute to the class.
 
 ``` c#
 [CommandGroup("admin"))]
@@ -252,21 +253,12 @@ class AdminCommandsClass
     private static void SpawnCommand(BasePlayer sender)
     {
         // Command: `admin spawn`
-        // Spawn a car for this admin...
     }
 
     [Command("restart"))]
     private static void RestartCommand(BasePlayer sender)
     {
         // Command: `/admin restart`
-        // Restart the server...
-    }
-
-    [Command("tell"))]
-    private static void RestartCommand(BasePlayer sender)
-    {
-        // Command: `/admin tell`
-        // Tell something...
     }
 }
 ```
@@ -285,14 +277,12 @@ class AdminCommandsClass
         private static void SpawnCommand(BasePlayer sender)
         {
             // Command: `/admin vehicle spawn` or `/admin veh spawn`
-            // Spawn a car for this admin...
         }
 
         [Command("delete"))]
         private static void DeleteCommand(BasePlayer sender, int vehicleid)
         {
             // Command: `/admin vehicle delete` or `/admin veh delete`
-            // Delete a vehicle ...
         }
     }
 }
