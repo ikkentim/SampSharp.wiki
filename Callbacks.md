@@ -1,6 +1,6 @@
-[Introduction](#introduction)
-[Handling Calls](#handling-calls)
-[Handling Parameters](#handling-parameters)
+[Introduction](#introduction)  
+[Handling Calls](#handling-calls)  
+[Handling Parameters](#handling-parameters)  
 
 Introduction
 ------------
