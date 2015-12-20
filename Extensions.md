@@ -51,4 +51,4 @@ Extension.Register(new MyExtension());
 
 Callbacks
 ---------
-Handling callbacks within an extension works the same as handling them within a game mode. For more information on callback handling, see [callbacks](callbacks).
+Handling callbacks within an extension works the same as handling them within a game mode, but instead of placing the methods in the game mode, they can be placed within the entry point of the extension. For more information on callback handling, see [callbacks](callbacks).
