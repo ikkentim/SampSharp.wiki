@@ -42,6 +42,12 @@ You can let the framework automatically load your extension by attaching the `Sa
 [assembly: SampSharpExtension(typeof (MyExtension), typeof (TypeInDependencyA), typeof (TypeInDependencyB))]
 ```
 
+If no entry point is specified, the native delegates within the assembly will be loaded, but the extension won't be registered.
+
+``` c#
+[assembly: SampSharpExtension(null)]
+```
+
 ### Manual Registration
 A user can manually register an extension by calling `Extension.Register` with an instance of the extension entry point. Notice that when using manual registration, dependencies of the extension are not taken into consideration.
 
