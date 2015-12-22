@@ -49,4 +49,3 @@ void SomeMethod()
 - Output
 - Length Specifiers
 - Existence Check
-- Native Delegates
