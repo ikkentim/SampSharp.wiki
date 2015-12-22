@@ -33,6 +33,8 @@ Native Delegates
 ----------------
 On startup, the framework loops trough every type to check for static fields of a delegate type which have been marked with a `Native` attribute. The framework will attempt to load the native specified in the attribute, generate an invocation method and assign it the field.
 
+By default, the framework only loads native delegates within the game mode assembly and every extension assembly. If you'd like to load native delegates in any other assembly, use the `Native.LoadDelegates` method.
+
 ``` c#
 delegate int GetPlayerNameImpl(int playerid, out string name, int size)
 [Native("GetPlayerName")] static readonly GetPlayerNameImpl GetPlayerName = null;
