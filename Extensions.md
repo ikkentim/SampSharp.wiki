@@ -27,6 +27,7 @@ public class ExampleExtension : Extension
 ```
 
 The `IExtension` interface contains three methods:
+
 - `LoadServices`: within this method you can load all [services](services) provided by the extension
 - `LoadControllers`: within this method you can load all [controllers](controllers) provided by this extension
 - `PostLoad`: perform additional actions after all extensions, services and controllers have been loaded
