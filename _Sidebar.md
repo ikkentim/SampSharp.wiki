@@ -29,4 +29,5 @@ v0.7.0 Docs
 *New docs written for v0.7.0*  
 [Player Commands](player-commands-vnext)  
 [Callbacks](callbacks)  
-[Extensions](extensions)  
+[Extensions](extensions) 
+[Natives](natives) 
