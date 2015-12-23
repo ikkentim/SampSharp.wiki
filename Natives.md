@@ -1,3 +1,9 @@
+- [Introduction](#introduction)
+- [Loading a Native](#loading-a-native)
+- [Existence Check](#existence-check)
+- [Native Delegates](#native-delegates)
+- [Length Specifiers](length-specifiers)
+
 Introduction
 ------------
 The framework has plenty of options to interact with native functions. Natives can either be called via static delegate fields (which is much the easiest way of doing it) or via a `Native.Load`/`INative.Invoke` call.
