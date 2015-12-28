@@ -37,7 +37,7 @@ class GameMode : BaseMode
 }
 ```
 
-Parameters of an array type *must* specify the 0-based parameter index at which the length of the array is specified. Callbacks which don't specify the size of arrays within a parameter are not supported by the framwork.
+Parameters of an array type *must* specify the 0-based parameter index at which the length of the array is specified. Callbacks which don't specify the size of arrays within a parameter are not supported by the framework.
 
 ``` c#
 class GameMode : BaseMode
