@@ -52,8 +52,8 @@ On startup, the framework loops trough every type to check for static fields of 
 By default, the framework only loads native delegates within the game mode assembly and every extension assembly. If you'd like to load native delegates in any other assembly, use the `Native.LoadDelegates` method.
 
 ``` c#
-delegate int SendClientMessageToAll(int color, string message);
-[Native("SendClientMessageForAll")] static readonly SendClientMessageToAll SendClientMessageForAll = null;
+delegate int SendClientMessageToAllImpl(int color, string message);
+[Native("SendClientMessageForAll")] static readonly SendClientMessageToAllImpl SendClientMessageForAll = null;
 
 delegate int GetPlayerNameImpl(int playerid, out string name, int size);
 [Native("GetPlayerName")] static readonly GetPlayerNameImpl GetPlayerName = null;
