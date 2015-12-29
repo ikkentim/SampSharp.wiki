@@ -32,3 +32,4 @@ v0.7.0 Docs
 [Extensions](extensions)  
 [Natives](natives)  
 [Controllers](controllers)  
+[Accessing server.cfg](accessing-server.cfg)  
