@@ -15,8 +15,7 @@ Server.Config.Get("enable_some_feature", false) // Read but do not strip spaces 
 Server.Config.Get("enable_some_feature") // Read and strip spaces at the start and end of the value
 Server.Config.Get("enable_some_feature", "default_value", false) // Read but do not strip spaces at the start and end of the value. If no value is set, return "default_value".
 Server.Config["enable_some_feature"] // Read and strip spaces at the start and end of the value
-````
-
+```
 
 Writing
 -------
