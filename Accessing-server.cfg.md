@@ -17,6 +17,7 @@ Server.Config.Get("enable_some_feature", "default_value", false) // Read but do 
 Server.Config["enable_some_feature"] // Read and strip spaces at the start and end of the value
 ````
 
+
 Writing
 -------
 You can also write to the configuration array using the `Server.Config.Set` method. Notice the written values will *only* be stored in the current session! When you restart the gamemode the values will be reset to the values found in server.cfg.
