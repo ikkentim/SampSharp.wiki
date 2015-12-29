@@ -1,1 +1,1 @@
-Feel the need for more information? File an [issue](https://github.com/ikkentim/SampSharp/issues) or [contact me on the forums](http://forum.sa-mp.com/member.php?u=76946)! [Redirect](http://sampsharp.timpotze.nl/redirect.html "a" "test")
+Feel the need for more information? File an [issue](https://github.com/ikkentim/SampSharp/issues) or [contact me on the forums](http://forum.sa-mp.com/member.php?u=76946)! [Redirect](http://sampsharp.timpotze.nl/redirect.html "r")
