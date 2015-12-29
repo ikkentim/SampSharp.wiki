@@ -31,3 +31,4 @@ v0.7.0 Docs
 [Callbacks](callbacks)  
 [Extensions](extensions)  
 [Natives](natives)  
+[Controllers](controllers)  
