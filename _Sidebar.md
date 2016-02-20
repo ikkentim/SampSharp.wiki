@@ -27,6 +27,7 @@ Contributing
 v0.7.0 Docs
 ------------
 *New docs written for v0.7.0*  
+*This version is still in-dev*  
 [Player Commands](player-commands-vnext)  
 [Callbacks](callbacks)  
 [Extensions](extensions)  
