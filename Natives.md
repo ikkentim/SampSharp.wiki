@@ -1,7 +1,6 @@
 - [Introduction](#introduction)
 - [Loading a Native](#loading-a-native)
 - [Existence Check](#existence-check)
-- [Native Delegates](#native-delegates)
 - [Length Specifiers](length-specifiers)
 
 Introduction
@@ -45,27 +44,6 @@ if(!Native.exists("Streamer_Update"))
 }
 ```
 
-Native Delegates
-----------------
-On startup, the framework loops trough every type to check for static fields of a delegate type which have been marked with a `Native` attribute. The framework will attempt to load the native specified in the attribute, generate an invocation method and assign it the field.
-
-By default, the framework only loads native delegates within the game mode assembly and every extension assembly. If you'd like to load native delegates in any other assembly, use the `Native.LoadDelegates` method.
-
-``` c#
-delegate int SendClientMessageToAllImpl(int color, string message);
-[Native("SendClientMessageForAll")] static readonly SendClientMessageToAllImpl SendClientMessageForAll = null;
-
-delegate int GetPlayerNameImpl(int playerid, out string name, int size);
-[Native("GetPlayerName")] static readonly GetPlayerNameImpl GetPlayerName = null;
-
-void SomeMethod(int id)
-{
-    string name;
-    GetPlayerName(id, out name, 32);
-    SendClientMessageToAll(0xffffffff, name + " triggered some method!");
-}
-```
-
 Length Specifiers
 -----------------
 If a native has an output argument of type `string`, `int[]`, `float[]` or `bool[]` or an input argument of type `int[]`, `float[]` or `bool[]` the framework needs to know at which parameter index the length of the argument is specified. If you don't specify these indices, the framework will assume the size is specified in the next parameter.
@@ -73,10 +51,4 @@ If a native has an output argument of type `string`, `int[]`, `float[]` or `bool
 ``` c#
 // native SomeNative(indices[], Float:points[], indicesCount, pointsCount);
 Native.Load("SomeNative", new[] {2, 3}, new Type[] typeof(int[]), typeof(float[]), typeof(int));
-```
-
-``` c#
-// native SomeNative(indices[], Float:points[], indicesCount, pointsCount);
-delegate int SomeNativeImpl(int indices[], float points[], int indicesCount, int pointsCount);
-[Native("SomeNative", 2, 3)] static readonly SomeNativeImpl SomeNative = null;
 ```
