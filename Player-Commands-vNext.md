@@ -550,8 +550,7 @@ public class GameMode : BaseMode
         base.LoadControllers(controllers);
 
          // Load our own command controller which registers our own command manager service.
-        controllers.Remove<CommandController>();
-        controllers.Add(new MyCommandController());
+        controllers.Override(new MyCommandController());
     }
 }
 ```
