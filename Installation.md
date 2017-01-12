@@ -18,4 +18,4 @@ Install the `mono-complete` package. You can find Mono's instructions on install
 
 Install SampSharp
 ------------
-Download the latest plugin(`sampsharp-*.zip`) from the [download page](https://github.com/ikkentim/SampSharp/releases) and extract it's contents to your server directory. *(if you're on linux, you currently need to [build the plugin](building-the-plugin) yourself)*
+Download the latest plugin(`sampsharp-*.zip`) from the [download page](https://github.com/ikkentim/SampSharp/releases) and extract it's contents to your server directory.
