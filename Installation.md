@@ -8,10 +8,10 @@ Download the latest SA-MP server from the [SA-MP download page](http://sa-mp.com
 
 Install Mono
 ------------
-You need to install mono 4.0 or newer. To check which version of mono you have installed, type `mono --version` in your console.
+You need to install mono 4.6 or newer. To check which version of mono you have installed, type `mono --version` in your console.
 
 ### Windows
-[Download mono 4.0](http://deploy.timpotze.nl/packages/mono-portable4.zip) and extract it's contents to your server directory.
+[Download mono 4.6](http://deploy.timpotze.nl/packages/mono-portable46.zip) and extract it's contents to your server directory.
 
 ### Linux
 Install the `mono-complete` package. You can find Mono's instructions on installing Mono on linux [here](http://www.mono-project.com/docs/getting-started/install/linux/).
