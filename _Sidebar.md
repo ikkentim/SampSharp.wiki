@@ -13,6 +13,11 @@ Basics
 Systems
 -------
 [Player-Commands](player-commands)  
+[Callbacks](callbacks)  
+[Extensions](extensions)  
+[Natives](natives)  
+[Controllers](controllers)  
+[Accessing server.cfg](accessing-server.cfg)  
 
 Miscellaneous 
 -------------
@@ -23,14 +28,3 @@ Miscellaneous
 Contributing
 ------------
 [Documentation](documentation)  
-
-v0.7.0 Docs
-------------
-*New docs written for v0.7.0*  
-*This version is still in-dev*  
-[Player Commands](player-commands-vnext)  
-[Callbacks](callbacks)  
-[Extensions](extensions)  
-[Natives](natives)  
-[Controllers](controllers)  
-[Accessing server.cfg](accessing-server.cfg)  
