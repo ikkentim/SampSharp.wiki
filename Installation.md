@@ -11,7 +11,8 @@ Install Mono
 You need to install mono 4.6 or newer. To check which version of mono you have installed, type `mono --version` in your console.
 
 ### Windows
-[Download mono 4.6](http://deploy.timpotze.nl/packages/mono-portable46.zip) and extract it's contents to your server directory.
+[Download mono 4.6](http://deploy.timpotze.nl/packages/mono-portable46.zip) and extract it's contents to your server directory.  
+Install [C++ redistributable](https://www.microsoft.com/en-us/download/details.aspx?id=53840).
 
 ### Linux
 Install the `mono-complete` package. You can find Mono's instructions on installing Mono on linux [here](http://www.mono-project.com/docs/getting-started/install/linux/).
