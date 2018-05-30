@@ -10,4 +10,4 @@ Select [API](http://api.sampsharp.timpotze.nl) in the menu to view the API docum
 
 Forum topic: [http://forum.sa-mp.com/showthread.php?t=511686](http://forum.sa-mp.com/showthread.php?t=511686)
 
-**NOTICE:** The instructions need updating! Some example code may no longer work. I'll try to update it over the next few weeks.
+**NOTICE:** For 0.8 prerelease documentation please see [http://alpha.sampsharp.timpotze.nl][the alpha documentation website]
