@@ -1,3 +1,6 @@
+
+### This documentation is outdated, please visit [sampsharp.net](https://sampsharp.net)
+
 Welcome to the SampSharp documentation website.
 
 SampSharp is a framework for writing game modes for [SA-MP](http://sa-mp.com) in C# or any other .NET language. SA-MP is a free Massively Multiplayer Online game mod for the PC version of Rockstar Games Grand Theft Auto: San Andreas. While the current version of SampSharp is fully functional it is important to note that it is still in beta features may be changed or removed if deemed necessary.
