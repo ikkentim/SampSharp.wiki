@@ -1,2 +1,2 @@
-The documentation can now also be found on 
-## [sampsharp.timpotze.nl](http://sampsharp.timpotze.nl)
+### This documentation is outdated, please visit
+## [sampsharp.net](https://sampsharp.net)
